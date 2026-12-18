@@ -1,0 +1,30 @@
+[project]
+name = "ark-qwen"
+version = "0.1.0"
+description = "Learned KV-cache routers retrofitted onto frozen Qwen models"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.15",
+    "transformers>=5.27",
+    "accelerate>=1.16",
+    "safetensors>=0.8",
+    "datasets>=5.2",
+    "numpy>=2.5",
+    "triton>=3.5; platform_system == 'Linux'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2"]
+eval = ["lm-eval"]  # only for the Qwen3.5 short-context benchmarks
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ark*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
